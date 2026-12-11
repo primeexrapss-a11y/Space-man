@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0420">
+<title>Spaceman — Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ================= HALAMAN 1: GAME ================= -->
+  <div class="screen active" id="screen-game">
+    
+    <!-- HEADER GAME -->
+    <div class="header">
+      <div class="logo">🚀 SPACEMAN</div>
+      <div class="balance-box">
+        <span class="lbl">SALDO</span>
+        <span class="val" id="gameBalance">Rp 100.000</span>
+      </div>
+    </div>
+
+    <!-- HISTORY BAR -->
+    <div class="history-bar" id="historyBar"></div>
+
+    <!-- STAGE -->
+    <div class="stage" id="stage">
+      <canvas id="canvas"></canvas>
+
+      <!-- ASTRONOT -->
+      <div class="astronaut-wrap" id="astronautWrap">
+        <div class="trail" id="trail"></div>
+        <svg class="astronaut" viewBox="0 0 100 100" id="astronaut">
+          <ellipse cx="50" cy="55" rx="30" ry="34" fill="#f0f0f0"/>
+          <ellipse cx="50" cy="48" rx="22" ry="24" fill="#1a1030"/>
+          <ellipse cx="42" cy="44" rx="5" ry="6" fill="#00e5ff"/>
+          <ellipse cx="58" cy="44" rx="5" ry="6" fill="#00e5ff"/>
+          <rect x="30" y="72" width="40" height="14" rx="4" fill="#c0c0c0"/>
+          <circle cx="42" cy="79" r="3" fill="#ff3366"/>
+          <circle cx="50" cy="79" r="3" fill="#00ff66"/>
+          <circle cx="58" cy="79" r="3" fill="#00e5ff"/>
+          <path d="M 20 50 Q 10 55 15 68" stroke="#f0f0f0" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M 80 50 Q 90 55 85 68" stroke="#f0f0f0" stroke-width="6" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- MULTIPLIER -->
+      <div class="multiplier-box">
+        <div class="multiplier" id="multiplier">1.00x</div>
+        <div class="status" id="status">PASANG TARUHAN UNTUK MULAI</div>
+      </div>
+
+      <!-- CRASH OVERLAY -->
+      <div class="crash-overlay" id="crashOverlay">
+        <div class="crash-text">CRASHED</div>
+        <div class="crash-at" id="crashAt">@ 1.00x</div>
+      </div>
+    </div>
+
+    <!-- KONTROL GAME -->
+    <div class="controls">
+      <div class="control-row">
+        <div class="control-item">
+          <label>TARUHAN</label>
+          <div class="input-group">
+            <input type="number" id="betInput" value="1000" min="100" step="100" inputmode="numeric">
+            <div class="stepper">
+              <button data-op="inc">+</button>
+              <button data-op="dec">−</button>
+            </div>
+          </div>
+        </div>
+        <div class="control-item">
+          <label>AUTO CASHOUT</label>
+          <div class="input-group">
+            <input type="number" id="autoInput" value="0" min="0" step="0.1" inputmode="decimal" placeholder="0=off">
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-bets">
+        <button data-qb="min">MIN</button>
+        <button data-qb="1k">1K</button>
+        <button data-qb="5k">5K</button>
+        <button data-qb="10k">10K</button>
+        <button data-qb="max">MAX</button>
+      </div>
+
+      <button id="actionBtn" class="action-btn bet">
+        <span class="btn-main">PASANG TARUHAN</span>
+        <span class="btn-sub">Tekan untuk mulai</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= HALAMAN 2: SETTINGS ================= -->
+  <div class="screen" id="screen-settings">
+    <div class="header">
+      <div class="logo">⚙️ PENGATURAN</div>
+    </div>
+
+    <div class="settings-content">
+      <div class="settings-card">
+        <h2>Atur Saldo Awal</h2>
+        <p>Masukkan jumlah saldo virtual yang ingin kamu mainkan.</p>
+        
+        <div class="setup-field">
+          <label>SALDO (Rp)</label>
+          <div class="setup-input-wrap">
+            <span class="prefix">Rp</span>
+            <input type="number" id="settingsBalanceInput" value="100000" min="1000" step="1000" inputmode="numeric">
+          </div>
+          <div class="preset-row">
+            <button data-preset="10000">10K</button>
+            <button data-preset="50000">50K</button>
+            <button data-preset="100000">100K</button>
+            <button data-preset="500000">500K</button>
+          </div>
+        </div>
+
+        <button id="saveBalanceBtn" class="save-btn">SIMPAN SALDO</button>
+      </div>
+      
+      <div class="fairness">
+        <summary>Info Provably Fair</summary>
+        <p style="font-size:0.6rem; color:#888; line-height:1.4; margin-top:5px;">
+          Setiap ronde ditentukan oleh hash SHA-256. Seed dibuat acak sebelum taruhan dan diungkap setelahnya. Tidak ada manipulasi hasil.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= BOTTOM NAVIGATION ================= -->
+  <div class="bottom-nav">
+    <button class="nav-btn active" id="nav-game" onclick="switchTab('game')">
+      <span class="nav-icon">🎮</span>
+      <span class="nav-text">GAME</span>
+    </button>
+    <button class="nav-btn" id="nav-settings" onclick="switchTab('settings')">
+      <span class="nav-icon">⚙️</span>
+      <span class="nav-text">SALDO</span>
+    </button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
